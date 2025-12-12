@@ -1,0 +1,28 @@
+[Unit]
+Description=Darkflash DN360 AIO Cooler LED Display Monitor
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=dipesh
+Group=dipesh
+WorkingDirectory=/home/dipesh/projects/usb_testing
+ExecStart=/home/dipesh/.local/bin/uv run main.py
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=darkflash-dn360
+
+# Security and resource limits
+Nice=0
+# Allow access to USB devices
+SupplementaryGroups=plugdev
+
+[Install]
+WantedBy=multi-user.target
