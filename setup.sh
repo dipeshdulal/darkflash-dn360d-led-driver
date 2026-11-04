@@ -138,7 +138,7 @@ setup_usb_permissions() {
     print_info "Creating udev rule for USB device..."
     sudo bash -c 'cat > /etc/udev/rules.d/99-darkflash-dn360.rules <<EOF
 # Darkflash DN360 AIO Cooler LED Display (MSR-101U)
-SUBSYSTEM=="usb", ATTR{idVendor}=="5131", ATTR{idProduct}=="2007", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="usb", ATTR{idVendor}=="5131", ATTR{idProduct}=="2007", MODE="0660", GROUP="plugdev"
 EOF'
     
     # Reload udev rules

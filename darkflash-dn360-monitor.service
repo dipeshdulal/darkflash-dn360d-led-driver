@@ -1,28 +1,19 @@
 [Unit]
 Description=Darkflash DN360 AIO Cooler LED Display Monitor
-After=network.target
-Wants=network.target
+Documentation=https://github.com/dipeshdulal/darkflash-dn360d-led-driver
 
+# Install as a user service so the udev group permission applies to you:
+#   mkdir -p ~/.config/systemd/user
+#   cp darkflash-dn360-monitor.service ~/.config/systemd/user/darkflash-dn360.service
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now darkflash-dn360.service
+#   sudo loginctl enable-linger "$USER"   # keep it running without a login
 [Service]
 Type=simple
-User=dipesh
-Group=dipesh
-WorkingDirectory=/home/dipesh/projects/usb_testing
-ExecStart=/home/dipesh/.local/bin/uv run main.py
-
-# Restart policy
+WorkingDirectory=%h/Projects/darkflash-dn360d-led-driver
+ExecStart=/usr/bin/python3 -u main.py
 Restart=always
-RestartSec=10
-
-# Logging
-StandardOutput=journal
-StandardError=journal
-SyslogIdentifier=darkflash-dn360
-
-# Security and resource limits
-Nice=0
-# Allow access to USB devices
-SupplementaryGroups=plugdev
+RestartSec=5
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
